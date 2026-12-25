@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 2b7c1dd8c8cb75e9ade0ae6ba1d31d22
+serializedVersion: 2
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+--- Assets/Scripts/Camera/CameraFollow.cs: 2b7c1dd8c8cb75e9ade0ae6ba1d31d22 {fileID: 0}

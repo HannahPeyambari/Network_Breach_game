@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+ProjectSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 11
+  displayResolutionDialogSupported: 1
+  defaultScreenOrientation: 0
+  targetDevice: 2
+  autoRotate: 0
+  autoRotateSpeed: 90.0
+  fullScreenMode: 0
+  useMute: 1
+  useGraphicsJobs: 1
+  useGraphicsJobsForced: 1
+  usePlayerLog: 1
+  useCustomLogger: 0
+  useStripEngineCode: 0
+  useManagedCodeStripping: 0
+  managedStrippingLevel: 0
+  virtualTexturingEnabled: 0
+  enableTextureStreaming: 1
+  enableCrashReporting: 0
+  useVisionProcessor: 1
+  nativeGpuErrorCheck: 0
+  activeInputHandler: 0
+  productName: Network Breach
+  companyName: Network Breach
+  bundleVersion: 1.0
+  preloadedAssets: []
+  metroInputSource: 0
+  wsaTransparentSwapchain: 0
+  m_HolographicPauseOnTrackingLoss: 1
+  xboxOneDisableKinectGpuReservation: 1
+  xboxOneEnableIOOptimizations: 0
+  xboxOneDisableKinectEject: 1
+  allowUnityToAutoSwitchGraphicsAPI: 0
+  playerGraphicsAPIs:
+    - -1
+  vrEditorSettings:
+    daydream:
+      daydreamIconForeground: {x: 0.19, y: 0.73, z: 0}
+      daydreamIconBackground: {x: 0, y: 0, z: 0}
+  colorGamuts: 0
+  targetPixelDensity: 0
+  targetPixelDensityFromDeviceResolution: 1
+  AndroidTargetSdkVersion: 30
+  AndroidMinSdkVersion: 19
+  AndroidJarPlayerVersion: 3
+  AndroidJarPlayerVersionByTargetSdk:
+    19: 3
+    21: 3
+    23: 3
+    24: 3
+    26: 3
+    29: 3
+    30: 3
+  iOSTargetSdkVersion: 140000
+  iOSDeploymentTarget: 11.0
+  tvOSTargetSdkVersion: 140000
+  tvOSDeploymentTarget: 11.0
+  macOSTargetSdkVersion: 10140000
+  macOSDeploymentTarget: 10.14
+  appleTVSupportedArchitectures: 0
+  appleTVSupportedDevices: 0
+  appleTVTargetSdkVersion: 0
+  appleTVDeploymentTarget: 0
+  macOSBundleIdentifier: com.networkbreach.game
+  macOSApplicationIdentifierPrefix: com.NetworkBreach.

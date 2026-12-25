@@ -1,0 +1,3 @@
+UnityVersion: 2022.1.23f1
+m_EditorVersion: 2022.1.23f1
+m_EditorVersionWithBuildNumber: 2022.1.23f1 (2022.1.23)

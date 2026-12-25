@@ -1,0 +1,8 @@
+{
+    "name": "Network Breach",
+    "version": "1.0.0",
+    "dependencies": {
+        "com.unity.inputsystem": "1.4.0",
+        "com.unity.textmeshpro": "3.0.6"
+    }
+}

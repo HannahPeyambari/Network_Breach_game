@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d3c18657ba0a7b6cb9276207f100fc0e
+serializedVersion: 2
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+--- Assets/Scripts/Interaction/InteractionSystem.cs: d3c18657ba0a7b6cb9276207f100fc0e {fileID: 0}

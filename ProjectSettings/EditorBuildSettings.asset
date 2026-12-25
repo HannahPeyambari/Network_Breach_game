@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!91 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - {fileID: 123456781, path: Assets/Scenes/MainMenu.unity}
+  - {fileID: 123456782, path: Assets/Scenes/SecurityOperationsCenter.unity}
+  - {fileID: 123456783, path: Assets/Scenes/SuspiciousMessage.unity}
+  - {fileID: 123456784, path: Assets/Scenes/UnknownAccount.unity}
+  - {fileID: 123456785, path: Assets/Scenes/Firewall.unity}
+  - {fileID: 123456786, path: Assets/Scenes/EvidenceAnalysis.unity}
+  - {fileID: 123456787, path: Assets/Scenes/FinalCommandCenter.unity}
+  m_ActiveBuildIndex: 0
+  m_BuildTarget: 19
+  m_BuildTargetGroup: 1
+  m_BuildScriptsPerBuildTarget: 0

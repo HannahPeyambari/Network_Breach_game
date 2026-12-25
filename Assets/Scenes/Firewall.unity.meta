@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 108b55ebe47f80a3c92dd7916184b100
+serializedVersion: 2
+DefaultImporter:
+  internalIDToNameTable:
+  - internalID: 1
+    fileID: -1
+    type: 0
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+--- Assets/Scenes/Firewall.unity: 108b55ebe47f80a3c92dd7916184b100 {fileID: 0}
