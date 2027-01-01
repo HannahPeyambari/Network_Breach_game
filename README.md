@@ -102,8 +102,10 @@ geometry or layout are designed yet for the remaining scenes.
 **Phase 1 scripts** (`PlayerController.cs`, `CameraFollow.cs`) are fully
 implemented. **Phase 2 scripts** (`InteractionSystem.cs`, `IInteractable.cs`,
 `InteractableObject.cs`, `InteractionPrompt.cs`) are implemented and wired
-into the `SecurityOperationsCenter` scene. `GameManager.cs`, `SceneLoader.cs`
-and `UIManager.cs` remain placeholders for later phases.
+into the `SecurityOperationsCenter` scene. **No scripts were modified in
+Phase 3** — all visual improvements are scene- and material-level.
+`GameManager.cs`, `SceneLoader.cs` and `UIManager.cs` remain placeholders
+for later phases.
 
 ## Phase 1 — Player & Camera (implemented)
 
@@ -225,6 +227,113 @@ criteria **could not be runtime-tested** and require a live Unity session:
 > Runtime testing has **not** been performed — the Unity Editor is not
 > available in the build environment. All verification is static.
 
+## Phase 3 — Visual Design & Environment Art (implemented)
+
+The `SecurityOperationsCenter` scene has been redesigned with a coherent
+visual identity. **No scripts were modified** — all changes are scene- and
+material-level, so all existing gameplay functionality (movement, camera,
+interaction) is preserved.
+
+### Art direction — "Professional NOC"
+
+A believable, modern **Network Operations Center** rather than a generic
+neon cyberpunk scene. The visual language communicates cybersecurity,
+network monitoring and digital investigation through a restrained,
+professional palette:
+
+- **Primary palette** — deep slate-blue floor and walls, cool steel-grey
+  equipment. Calm, institutional, readable.
+- **Tech accents** — cyan-teal emissive on screens, the holographic
+  assistant and activity indicators. Reads as "active monitoring".
+- **Warm highlights** — amber emissive on the Access Panel and the player
+  (Arin), drawing the eye to interactive elements without neon overload.
+- **Materials** — Unity Standard shader only, no textures, no custom
+  shaders. Emissive (`_EmissionColor`) provides screen/hologram glow;
+  metallic/glossiness values differentiate steel equipment from matte
+  surfaces.
+- **Lighting** — a cool directional key light with shadows, supplemented
+  by three point lights (cyan monitor glow, warm workstation accent, cool
+  rack accent) for local atmosphere without excessive post-processing.
+
+### Environment layout
+
+The 16×16 room is organised as a coherent operations floor:
+
+| Area | Objects |
+| --- | --- |
+| **North wall** | Large `Security Monitor` display (interactable) with cyan glow, wall accent strip |
+| **Workstation row (centre-north)** | `Desk1` (left) with `Computer Terminal` (interactable); `Desk2` (right) with a monitor on a stand; `Chair1`/`Chair2` behind the desks |
+| **East wall** | `ServerRack` (metallic) with `Access Panel` (interactable, amber) and three emissive activity indicators |
+| **South wall** | `LiaHologramBase` — the guide assistant's projector |
+| **Floor** | Slate-blue floor plane, three cable runs connecting the rack to the desks |
+| **Arin** | Capsule body (amber) with a sphere `ArinHead` child |
+
+The three interactables remain recognisable, accessible and unchanged in
+behaviour — only their positions, proportions and materials were improved.
+
+### Lia — holographic guide assistant
+
+Lia (لیا) is established as a **holographic assistant**: a projector base
+(cylinder, dark frame material) on the south wall, a glowing beam cylinder
+and a floating translucent cyan sphere (the hologram). This is a clean,
+visually consistent alternative to a full character model — achievable with
+primitives and emissive materials, and it fits the NOC aesthetic. No
+dialogue system is implemented in this phase.
+
+### Materials (all in `Assets/Art/Materials/`)
+
+**Updated in place (GUIDs preserved):**
+`FloorMaterial`, `WallMaterial`, `ArinMaterial`,
+`ComputerTerminalMaterial`, `SecurityMonitorMaterial`, `AccessPanelMaterial`.
+
+**New for Phase 3:**
+`DeskMaterial`, `MonitorFrameMaterial`, `ServerRackMaterial`,
+`ChairMaterial`, `LiaHologramMaterial`, `CableMaterial`, `ArinHeadMaterial`.
+
+### Lighting
+
+- **Directional Light** — cool white (0.92, 0.96, 1.0), intensity 1.2,
+  shadow-casting (soft shadows). The primary key light.
+- **PointLight_Monitor** — cyan (0.25, 0.70, 0.85), intensity 1.0,
+  range 8 m. Glow at the large Security Monitor.
+- **PointLight_Workstation** — warm amber (1.0, 0.70, 0.35), intensity
+  0.8, range 7 m. Focused warmth over the workstation desks.
+- **PointLight_Rack** — cool blue (0.35, 0.65, 0.90), intensity 0.8,
+  range 6 m. Accent at the server rack.
+
+Ambient intensity was set to 0.75 with a slate-blue sky/ground/equator
+gradient so the scene is atmospheric but never unnecessarily dark.
+
+### UI
+
+The interaction prompt retains its existing behaviour and wiring (driven by
+`InteractionSystem` events). The Text element was restyled for the NOC
+identity: larger font (24), centred, with a cool near-white colour
+(0.90, 0.95, 1.0) for readability against the dark scene. No new UI
+framework or animation was added.
+
+### Static validation
+
+All changes were validated statically (the Unity Editor is not available in
+the build environment):
+
+- **YAML structure** — all 19 Unity files parse cleanly.
+- **Class-ID integrity** — every `!u!N` header matches its component type.
+- **GUID reference resolution** — all `m_Script` GUIDs and material GUIDs
+  resolve to `.meta` files.
+- **FileID reference integrity** — all scene-internal fileID references
+  resolve to defined documents.
+- **C# syntax balance** — all 9 scripts remain balanced (unchanged).
+- **Interaction preservation** — `InteractionSystem`, `IInteractable`,
+  `InteractableObject`, `InteractionPrompt`, `PlayerController` and
+  `CameraFollow` are byte-identical to Phase 2; all three interactables
+  retain their `InteractableObject` components and serialized text.
+
+> Runtime testing has **not** been performed — the Unity Editor is not
+> available in the build environment. Visual appearance, lighting behaviour
+> and atmospheric quality **could not be runtime-verified** and require a
+> live Unity session.
+
 ## Persian (Farsi) text & RTL
 
 - **TextMeshPro** is already declared in `Packages/manifest.json`
@@ -275,6 +384,10 @@ criteria **could not be runtime-tested** and require a live Unity session:
   full Persian/RTL UI system will be built in later phases. **GameManager**
   and **SceneLoader** are also placeholders.
 - The other six scenes are empty placeholders; only `SecurityOperationsCenter`
-  contains the Phase 1 test environment and Phase 2 interaction content.
+  contains the Phase 1 player/camera, Phase 2 interaction system and Phase 3
+  visual design.
+- The SOC environment uses primitive geometry and Standard-shader materials
+  with emissive glow — not final art. Owner-supplied models, textures and
+  final lighting can replace these in later phases.
 - No custom fonts, art, audio or level content is included — the folders are
   ready for the owner's assets.
