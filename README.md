@@ -24,7 +24,7 @@ gameplay, mission, puzzle or story content** yet.
 | --- | --- | --- |
 | Camera | **Follow** camera — smooth follow, mouse rotation | **Implemented (Phase 1)** in `SecurityOperationsCenter` — `Assets/Scripts/Camera/CameraFollow.cs` |
 | Movement | **Relative to camera** — WASD, computed from the Follow camera | **Implemented (Phase 1)** — `Assets/Scripts/Player/PlayerController.cs` |
-| Interaction | **Hybrid** — E-key proximity interaction, simple animations later | Placeholder only — `Assets/Scripts/Interaction/InteractionSystem.cs` |
+| Interaction | **Hybrid** — E-key proximity interaction, simple animations later | **Implemented (Phase 2)** — `Assets/Scripts/Interaction/InteractionSystem.cs`, `IInteractable.cs`, `InteractableObject.cs`, `Assets/Scripts/UI/InteractionPrompt.cs` |
 
 ## Folder structure
 
@@ -80,8 +80,10 @@ README.md
 | 5 | `EvidenceAnalysis` | Evidence-analysis stage |
 | 6 | `FinalCommandCenter` | Final command-center stage |
 
-All scenes are currently **empty placeholders** (a single empty root
-GameObject). No rooms, level geometry or layout are designed yet.
+**`SecurityOperationsCenter`** is fully built out with the Phase 1 test
+environment **and** the Phase 2 interaction system. The other six scenes are
+**empty placeholders** (a single empty root GameObject). No rooms, level
+geometry or layout are designed yet for the remaining scenes.
 
 ## Script responsibilities (placeholders)
 
@@ -91,12 +93,17 @@ GameObject). No rooms, level geometry or layout are designed yet.
 | `Scripts/Core/SceneLoader.cs` | Central scene loading by name or Build-Settings index; future async loading & transitions. |
 | `Scripts/Player/PlayerController.cs` | Third-person player **Arin (آرین)**; camera-relative WASD movement, gravity, grounded detection, cursor lock (Escape). Classic Input Manager only. |
 | `Scripts/Camera/CameraFollow.cs` | Smooth third-person Follow camera; mouse orbit with clamped pitch, yaw-coupled to player movement. Classic Input Manager only. |
-| `Scripts/Interaction/InteractionSystem.cs` | Hybrid E-key proximity interaction. Placeholder only. |
+| `Scripts/Interaction/InteractionSystem.cs` | E-key proximity interaction. Detects interactables within range, blocks line-of-sight with walls, picks the object nearest the player's view center, triggers interaction once per E press. |
+| `Scripts/Interaction/IInteractable.cs` | Reusable interface (`DisplayName`, `Instruction`, `InteractionMessage`, `Interact()`) implemented by all interactable objects. |
+| `Scripts/Interaction/InteractableObject.cs` | Reusable MonoBehaviour implementing `IInteractable`; serialized text fields drive the prompt and interaction response. |
+| `Scripts/UI/InteractionPrompt.cs` | Temporary interaction prompt UI (TextMeshPro-free, classic `UnityEngine.UI.Text`); driven by `InteractionSystem` events, shows display name + instruction, auto-hides when no target. |
 | `Scripts/UI/UIManager.cs` | UI panels, Persian/RTL handling, TextMeshPro font assignment. Placeholder only. |
 
-All scripts are **placeholders**: they are clearly commented, contain only
-configuration fields and empty/TODO methods, and compile without errors. No
-complex systems are implemented.
+**Phase 1 scripts** (`PlayerController.cs`, `CameraFollow.cs`) are fully
+implemented. **Phase 2 scripts** (`InteractionSystem.cs`, `IInteractable.cs`,
+`InteractableObject.cs`, `InteractionPrompt.cs`) are implemented and wired
+into the `SecurityOperationsCenter` scene. `GameManager.cs`, `SceneLoader.cs`
+and `UIManager.cs` remain placeholders for later phases.
 
 ## Phase 1 — Player & Camera (implemented)
 
@@ -130,6 +137,93 @@ scene (the other six scenes remain placeholders):
 > Runtime testing has **not** been performed — the Unity Editor is not
 > available in the build environment. The scene, scripts and references have
 > been verified with static checks only.
+
+## Phase 2 — Core Interaction System (implemented)
+
+A reusable, data-driven interaction system is now implemented in
+`SecurityOperationsCenter`. It is built on the existing Phase 1 player and
+camera and adds no third-party dependencies.
+
+### Architecture
+
+| Component | Location | Role |
+| --- | --- | --- |
+| `InteractionSystem.cs` | `Arin` GameObject | Owns the interaction loop: range query, line-of-sight check, target selection, E-key handling. |
+| `IInteractable.cs` | Assets/Scripts/Interaction/ | Interface contract: `DisplayName`, `Instruction`, `InteractionMessage`, `Interact()`. |
+| `InteractableObject.cs` | Assets/Scripts/Interaction/ | Reusable MonoBehaviour implementing `IInteractable` with serialized text fields; no hardcoded per-object logic. |
+| `InteractionPrompt.cs` | `InteractionCanvas` GameObject | Temporary on-screen prompt driven by `InteractionSystem` events. |
+
+### How it works
+
+1. **Range query** — each frame, an `OverlapSphere` (radius
+   `interactionDistance` = 4 m, origin at the player's eye height offset by
+   `rayOriginHeight` = 0.6 m) finds all colliders on the configured
+   `interactableLayers`.
+2. **Line-of-sight** — a `Physics.Linecast` from the ray origin to each
+   candidate blocks interaction through walls and geometry.
+3. **Target selection** — candidates are scored by the dot product of the
+   camera forward direction and the direction to the candidate; the highest
+   score (closest to the center of view) wins.
+4. **Prompt** — the prompt shows `DisplayName` + `Instruction` when a target
+   is active, hides when none is in range, and updates on target change via
+   the `OnTargetChanged` event.
+5. **E key** — `Input.GetKeyDown(KeyCode.E)` fires once per press. With a
+   valid target it calls `Interact()` and raises `OnInteractionTriggered`;
+   with no target it does nothing. Holding E does not repeat.
+
+### Temporary test objects
+
+Three primitive interactables are placed in `SecurityOperationsCenter` for
+validation, each with a distinct name and interaction message:
+
+| Object | Material | Interaction message |
+| --- | --- | --- |
+| **Computer Terminal** | `ComputerTerminalMaterial` | Access log downloaded from the terminal. |
+| **Security Monitor** | `SecurityMonitorMaterial` | Monitor feed reviewed for suspicious activity. |
+| **Access Panel** | `AccessPanelMaterial` | Access panel opened for inspection. |
+
+These are primitives with basic materials only — not final art.
+
+### Serialization repair (Phase 1 defect fixed)
+
+The original Phase 1 scenes and materials were serialized with **incorrect
+Unity class IDs and field sets** (wrong `!u!` class IDs on components, a
+`script:` key instead of `m_Script:`, malformed mesh references, missing
+settings documents). All serialization has been rewritten to the correct
+Unity **2022.1.24f1** format:
+
+- **All 7 scenes** regenerated with correct `!u!` class IDs, `m_Script`
+  keys, proper GameObject/Transform/Camera/Light/MeshRenderer/Collider/
+  Canvas field sets, and embedded MonoBehaviour serialized values.
+- **All 6 materials** rewritten in valid `!u!21` sv6 format with the 2022.1
+  Standard shader reference (`fileID: 48`).
+- **`ProjectSettings/TagManager.asset`** created (`!u!78` sv2) with the
+  `MainCamera` tag, the standard 32 layers, and the Default sorting layer.
+- **`ProjectSettings/InputManager.asset`** created (`!u!13` sv2) with the
+  default classic input axes.
+- **`Packages/manifest.json`** now includes `com.unity.ugui 1.0.0` (native
+  to 2022.1, required for `UnityEngine.UI.Text`).
+
+### Acceptance criteria (static validation only)
+
+The Unity Editor is **not available** in this environment, so all
+acceptance criteria have been verified statically (YAML structure, class-ID
+integrity, GUID reference resolution, C# syntax balance). The following
+criteria **could not be runtime-tested** and require a live Unity session:
+
+- (1) approaching an interactable activates the prompt
+- (2) prompt shown when in range
+- (3) prompt hidden when out of range
+- (4) prompt updates when looking at a different object
+- (5) E key activates the interaction
+- (6) holding E does not repeat
+- (7) E with no target does nothing
+- (8) no interaction through walls
+- (9) three distinct interaction responses
+- (10) WASD/camera behaviour unchanged
+
+> Runtime testing has **not** been performed — the Unity Editor is not
+> available in the build environment. All verification is static.
 
 ## Persian (Farsi) text & RTL
 
@@ -177,9 +271,10 @@ scene (the other six scenes remain placeholders):
 ## Placeholder notes
 
 - No missions, puzzles, dialogue, menus or additional gameplay exist yet.
-- The **InteractionSystem** and **UIManager** scripts are still placeholders
-  with TODO comments; interaction and UI will be built in later phases.
+- The **UIManager** script is still a placeholder with TODO comments; the
+  full Persian/RTL UI system will be built in later phases. **GameManager**
+  and **SceneLoader** are also placeholders.
 - The other six scenes are empty placeholders; only `SecurityOperationsCenter`
-  contains the Phase 1 test environment.
+  contains the Phase 1 test environment and Phase 2 interaction content.
 - No custom fonts, art, audio or level content is included — the folders are
   ready for the owner's assets.

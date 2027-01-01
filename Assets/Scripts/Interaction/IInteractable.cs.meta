@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e22befd7aeef402abf846b353931d824
+serializedVersion: 2
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+--- Assets/Scripts/Interaction/IInteractable.cs: e22befd7aeef402abf846b353931d824 {fileID: 0}
