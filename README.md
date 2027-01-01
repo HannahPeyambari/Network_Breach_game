@@ -20,11 +20,11 @@ gameplay, mission, puzzle or story content** yet.
 
 ## Finalised technical decisions (architecture prepared, not implemented)
 
-| System | Decision | Status in this foundation |
+| System | Decision | Status |
 | --- | --- | --- |
-| Camera | **Follow** camera — smooth follow, mouse rotation added later | `Assets/Scripts/Camera/CameraFollow.cs` placeholder with fields ready |
-| Movement | **Relative to camera** — WASD, computed from the Follow camera | `Assets/Scripts/Player/PlayerController.cs` placeholder, no logic yet |
-| Interaction | **Hybrid** — E-key proximity interaction, simple animations later | `Assets/Scripts/Interaction/InteractionSystem.cs` placeholder, no logic yet |
+| Camera | **Follow** camera — smooth follow, mouse rotation | **Implemented (Phase 1)** in `SecurityOperationsCenter` — `Assets/Scripts/Camera/CameraFollow.cs` |
+| Movement | **Relative to camera** — WASD, computed from the Follow camera | **Implemented (Phase 1)** — `Assets/Scripts/Player/PlayerController.cs` |
+| Interaction | **Hybrid** — E-key proximity interaction, simple animations later | Placeholder only — `Assets/Scripts/Interaction/InteractionSystem.cs` |
 
 ## Folder structure
 
@@ -89,14 +89,47 @@ GameObject). No rooms, level geometry or layout are designed yet.
 | --- | --- |
 | `Scripts/Core/GameManager.cs` | Global singleton; future owner of game state and cross-scene services. Boots the start scene. |
 | `Scripts/Core/SceneLoader.cs` | Central scene loading by name or Build-Settings index; future async loading & transitions. |
-| `Scripts/Player/PlayerController.cs` | Third-person player; future camera-relative WASD movement & animation. Placeholder only. |
-| `Scripts/Camera/CameraFollow.cs` | Follow camera; future smooth follow + mouse rotation. Placeholder only. |
+| `Scripts/Player/PlayerController.cs` | Third-person player **Arin (آرین)**; camera-relative WASD movement, gravity, grounded detection, cursor lock (Escape). Classic Input Manager only. |
+| `Scripts/Camera/CameraFollow.cs` | Smooth third-person Follow camera; mouse orbit with clamped pitch, yaw-coupled to player movement. Classic Input Manager only. |
 | `Scripts/Interaction/InteractionSystem.cs` | Hybrid E-key proximity interaction. Placeholder only. |
 | `Scripts/UI/UIManager.cs` | UI panels, Persian/RTL handling, TextMeshPro font assignment. Placeholder only. |
 
 All scripts are **placeholders**: they are clearly commented, contain only
 configuration fields and empty/TODO methods, and compile without errors. No
 complex systems are implemented.
+
+## Phase 1 — Player & Camera (implemented)
+
+A playable third-person foundation now exists in the **SecurityOperationsCenter**
+scene (the other six scenes remain placeholders):
+
+- **Arin (آرین)** — a capsule character made from Unity built-in primitives
+  (capsule mesh + capsule collider), moved by a `CharacterController`
+  (radius 0.5, height 2) so collision, sliding and grounded detection are
+  handled by Unity.
+- **Movement** — WASD relative to the Follow camera (camera forward/right
+  projected onto the XZ plane), with responsive smooth acceleration, gravity
+  and grounded detection. The floor and walls keep Arin from falling or
+  walking through geometry.
+- **Camera** — smooth Follow camera that orbits behind Arin; mouse rotation
+  (horizontal orbit + clamped vertical tilt, no flipping). The camera
+  orientation is the single source of the player's movement direction, so
+  camera and movement stay coupled.
+- **Test environment** — floor plane, four wall cubes (16×16 play area),
+  Arin, Main Camera (tag `MainCamera`) and a Directional Light with simple
+  colored materials (`Assets/Art/Materials`).
+
+**Controls (classic Input Manager):**
+
+| Action | Input |
+| --- | --- |
+| Move | `W` / `A` / `S` / `D` (relative to camera) |
+| Rotate camera | Mouse movement while cursor is locked, **or** hold right mouse button |
+| Lock / unlock cursor | `Escape` |
+
+> Runtime testing has **not** been performed — the Unity Editor is not
+> available in the build environment. The scene, scripts and references have
+> been verified with static checks only.
 
 ## Persian (Farsi) text & RTL
 
@@ -143,8 +176,10 @@ complex systems are implemented.
 
 ## Placeholder notes
 
-- No gameplay, missions, puzzles, story events, levels or rooms exist yet.
-- Movement, camera behaviour and interactions are **architecture-only**;
-  each script documents its intended design with TODO comments.
+- No missions, puzzles, dialogue, menus or additional gameplay exist yet.
+- The **InteractionSystem** and **UIManager** scripts are still placeholders
+  with TODO comments; interaction and UI will be built in later phases.
+- The other six scenes are empty placeholders; only `SecurityOperationsCenter`
+  contains the Phase 1 test environment.
 - No custom fonts, art, audio or level content is included — the folders are
   ready for the owner's assets.
