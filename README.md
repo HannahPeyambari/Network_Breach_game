@@ -10,7 +10,7 @@ gameplay, mission, puzzle or story content** yet.
 
 | Item | Value |
 | --- | --- |
-| Engine | Unity **2022.1.x** (project created for `2022.1.23f1`, 3D Core template) |
+| Engine | Unity **2022.1.x** (project created for `2022.1.24f1`, 3D Core template) |
 | Language | C# |
 | Platform | Windows PC (StandaloneWindows64 build target) |
 | Mode | Single-player, offline |
@@ -102,6 +102,9 @@ complex systems are implemented.
 
 - **TextMeshPro** is already declared in `Packages/manifest.json`
   (`com.unity.textmeshpro 3.0.6`) and `UIManager` references `TMPro`.
+- **Input System** (`com.unity.inputsystem 1.4.4`) is declared for the future
+  input handling; the project currently uses the classic input manager
+  (`activeInputHandler: 0`), both compatible with Unity 2022.1.24f1.
 - Persian fonts are **not** generated or bundled here. Drop owner-supplied
   `.ttf` / `.otf` font files into `Assets/UI/Fonts/` — see the note file in
   that folder for the exact post-import steps (create a TMP font asset and
@@ -111,7 +114,7 @@ complex systems are implemented.
 
 ## Opening the project
 
-1. Install Unity Editor **2022.1.x** (`2022.1.23f1` recommended) with
+1. Install Unity Editor **2022.1.x** (`2022.1.24f1` recommended) with
    the **3D** modules (no special SDKs needed).
 2. Open the project folder with the Unity Hub / Unity Editor.
 3. Wait for the initial import (Packages, ProjectSettings and `.meta` files
